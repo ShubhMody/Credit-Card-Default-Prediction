@@ -52,13 +52,14 @@ So the real question isn't how accurate a model can get. It's whether it can fin
 
 Undersampling non-defaulters in the training set raised recall from 36% to 64%, averaged over 10 splits. Precision fell from 68% to 46% and accuracy from 82% to 75%, while AUC stayed about the same (0.78). Code: `balanced_experiment.py`.
 
+I also tested SMOTE, which creates synthetic defaulters instead of dropping non-defaulters. At the default 0.5 cutoff it raised recall only to 40%, and SMOTENC, which treats coded columns as categories, reached 56%. Undersampling reached 64%. Compared at the same 64% recall, the original model (46.1% precision) does as well as undersampling (46.0%), so the gain comes from moving the decision boundary rather than from better ranking. Code: `smote_experiment.py` (needs `imbalanced-learn`).
+
 ## What I'd do next
 
 The limitation above is a class-imbalance problem, not an algorithm problem. The things that would actually move recall:
 
 - **Tune the decision threshold** instead of accepting 0.5 — the cheapest fix, and probably the biggest gain
 - **Weight the classes** (`scale_pos_weight`) so defaults cost more to miss during training
-- **Resample** with SMOTE or undersampling to rebalance the training set
 - **Evaluate on ROC-AUC and precision-recall curves**, which describe imbalanced performance far better than a single accuracy figure
 - **Frame it as expected cost** — a false negative and a false positive aren't worth the same to a lender, and the threshold should reflect that ratio
 
