@@ -48,6 +48,10 @@ So the real question isn't how accurate a model can get. It's whether it can fin
 
 **Hyperparameter tuning didn't rescue it.** 81 parameter combinations across 5 folds moved precision by 0.01 and recall not at all. That's a useful negative result — it says the ceiling here isn't in the hyperparameters. The imbalance itself is untreated, and no amount of grid search fixes a decision threshold that was never adjusted for a 22/78 split.
 
+## Update: balancing the training data
+
+Undersampling non-defaulters in the training set raised recall from 36% to 64%, averaged over 10 splits. Precision fell from 68% to 46% and accuracy from 82% to 75%, while AUC stayed about the same (0.78). Code: `balanced_experiment.py`.
+
 ## What I'd do next
 
 The limitation above is a class-imbalance problem, not an algorithm problem. The things that would actually move recall:
